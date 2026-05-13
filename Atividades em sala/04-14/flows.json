@@ -1,0 +1,235 @@
+[
+    {
+        "id": "16ee7ce9fdcf6a17",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "f985b148e7c72d1b",
+        "type": "mysql",
+        "z": "16ee7ce9fdcf6a17",
+        "mydb": "1054ade996785fc2",
+        "name": "MySQL",
+        "x": 720,
+        "y": 540,
+        "wires": [
+            [
+                "823e97ac9d701133"
+            ]
+        ]
+    },
+    {
+        "id": "a4e672effd91a90a",
+        "type": "inject",
+        "z": "16ee7ce9fdcf6a17",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "25,8,90",
+        "payloadType": "str",
+        "x": 210,
+        "y": 540,
+        "wires": [
+            [
+                "24ad897f6b335401"
+            ]
+        ]
+    },
+    {
+        "id": "24ad897f6b335401",
+        "type": "csv",
+        "z": "16ee7ce9fdcf6a17",
+        "name": "",
+        "spec": "",
+        "sep": ",",
+        "hdrin": "",
+        "hdrout": "none",
+        "multi": "one",
+        "ret": "\\r\\n",
+        "temp": "VSENSOR1,VSENSOR2,VSENSOR3",
+        "skip": "0",
+        "strings": true,
+        "include_empty_strings": "",
+        "include_null_values": "",
+        "x": 390,
+        "y": 540,
+        "wires": [
+            [
+                "8e08eb1f51520e1e"
+            ]
+        ]
+    },
+    {
+        "id": "8e08eb1f51520e1e",
+        "type": "function",
+        "z": "16ee7ce9fdcf6a17",
+        "name": "function 1",
+        "func": "msg.topic = `\nINSERT INTO LEITURAS (SENSOR1, SENSOR2, SENSOR3, DATA)\nVALUES (:VSENSOR1,:VSENSOR2,:VSENSOR3,NOW())\n`\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 540,
+        "y": 540,
+        "wires": [
+            [
+                "f985b148e7c72d1b",
+                "f710d67aacd20fac"
+            ]
+        ]
+    },
+    {
+        "id": "f710d67aacd20fac",
+        "type": "oracledb",
+        "z": "16ee7ce9fdcf6a17",
+        "name": "",
+        "usequery": false,
+        "query": "INSERT INTO oracleTableName\n\t(fieldName1, fieldName2, Fieldname3)\n\tVALUES (\n\t\t:valueOfValuesArrayIndex0,\n\t\t:valueOfValuesArrayIndex1,\n\t\t:valueOfValuesArrayIndex2,\n\t)",
+        "usemappings": false,
+        "mappings": "[\n\t\"location.of.first.array.index.field.in.msg.payload\",\n\t\"location.of.second.array.index.field\",\n\t\"last_array_indexfield.in[3]\"\n]",
+        "server": "f752a32d191d8d6a",
+        "resultaction": "multi",
+        "resultlimit": 100,
+        "x": 720,
+        "y": 600,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "808eba37661a7a55",
+        "type": "inject",
+        "z": "16ee7ce9fdcf6a17",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 200,
+        "y": 600,
+        "wires": [
+            [
+                "2a262f025d4a0987"
+            ]
+        ]
+    },
+    {
+        "id": "2a262f025d4a0987",
+        "type": "function",
+        "z": "16ee7ce9fdcf6a17",
+        "name": "function 2",
+        "func": "msg.topic = `SELECT * FROM LEITURAS`\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 600,
+        "wires": [
+            [
+                "f985b148e7c72d1b"
+            ]
+        ]
+    },
+    {
+        "id": "823e97ac9d701133",
+        "type": "debug",
+        "z": "16ee7ce9fdcf6a17",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 880,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "af4b578b9364be0f",
+        "type": "mqtt in",
+        "z": "16ee7ce9fdcf6a17",
+        "name": "",
+        "topic": "",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 210,
+        "y": 480,
+        "wires": [
+            [
+                "24ad897f6b335401"
+            ]
+        ]
+    },
+    {
+        "id": "1054ade996785fc2",
+        "type": "MySQLdatabase",
+        "name": "",
+        "host": "bohfgsmw2omrcmhhwnb8-mysql.services.clever-cloud.com",
+        "port": "3306",
+        "db": "bohfgsmw2omrcmhhwnb8",
+        "tz": "",
+        "charset": "UTF8"
+    },
+    {
+        "id": "f752a32d191d8d6a",
+        "type": "oracle-server",
+        "connectionname": "FIAP",
+        "tnsname": "",
+        "connectiontype": "Classic",
+        "instantclientpath": "",
+        "host": "oracle.fiap.com.br",
+        "port": 1521,
+        "db": "FIAP",
+        "poolmin": "",
+        "poolmax": 4,
+        "pooltimeout": 60
+    },
+    {
+        "id": "abc6fe79fa79e0c6",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-node-mysql": "3.0.0",
+            "node-red-contrib-oracledb-mod": "0.7.6"
+        }
+    }
+]

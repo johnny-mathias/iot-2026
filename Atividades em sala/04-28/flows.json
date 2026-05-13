@@ -1,0 +1,20 @@
+[
+    {
+        "id": "69b300d2fa0d99ef",
+        "type": "http in",
+        "z": "614c76adae8ec040",
+        "name": "",
+        "url": "/dados",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 150,
+        "y": 120,
+        "wires": [
+            [
+                "758c214f0e4ae9ec"
+            ]
+        ]
+    }
+]
